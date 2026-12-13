@@ -1,0 +1,41 @@
+name: Build NearWipe
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Compilar y testear
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Gradle 8.9
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.9'
+
+      - name: Tests unitarios (cripto NearWipe + NeRD)
+        run: gradle :app:testDebugUnitTest --no-daemon
+
+      - name: Compilar APK debug
+        run: gradle :app:assembleDebug --no-daemon
+
+      - name: Publicar artefacto APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: nearwipe-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
