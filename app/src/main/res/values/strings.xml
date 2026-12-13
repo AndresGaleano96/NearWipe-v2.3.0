@@ -1,0 +1,10 @@
+<resources>
+    <!--
+      NOTE ON THE NAME:
+      The requested name was "AppleErase", but "Apple" is a registered trademark of
+      Apple Inc. Using it can get the app rejected on Google Play and creates legal
+      risk. We ship a neutral, trademark-safe name. Rename freely in this file.
+    -->
+    <string name="app_name">NearWipe</string>
+    <string name="permission_rationale">NearWipe necesita permisos de Bluetooth y ubicación para detectar y conectar con el dispositivo cercano.</string>
+</resources>

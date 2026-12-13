@@ -1,0 +1,31 @@
+# Gradle / Android
+.gradle/
+build/
+app/build/
+local.properties
+captures/
+.kotlin/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Firmas y secretos — NUNCA subir al repositorio
+*.jks
+*.keystore
+app/keystore/
+keystore.properties
+
+# Artefactos compilados (los releases van a GitHub Releases)
+*.apk
+*.aab
+
+# Nativos y logs
+*.so.tmp
+*.log
+
+# Material privado que NO debe publicarse nunca
+google_drive/
+research/
+analysis_new/
